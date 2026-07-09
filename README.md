@@ -6,7 +6,7 @@ Este proyecto fue desarrollado como Proyecto Final Integrador para demostrar el 
 
 ## 🚀 Ver Demo Live
 
-[⚠️ PEGÁ ACÁ EL LINK DE GITHUB PAGES ⚠️]
+https://matparente.github.io/el-videoclub-del-stream-final/index.html
 
 ## 🛠️ Stack Tecnológico
 
