@@ -1,0 +1,998 @@
+/* COLORS VAR */
+
+:root {
+    /* Fondos y Superficies */
+    --bg-main: #0A0A0C; /* Negro sutilmente azulado */
+    --bg-surface: #141419; /* Caja del footer o tarjetas */
+    
+    /* Textos (Accesibilidad) */
+    --text-primary: #E2E8F0; /* Blanco tiza. Títulos */
+    --text-secondary: #94A3B8; /* Gris claro. Bajadas o copyright */
+    
+    /* Neones (Acentos) */
+    --color-primary: #00D1FF; /* Celeste ochentoso */
+    --color-primary-hover: #52E5FF; /* Resalte para el hover de los links */
+    --color-accent: #FF007F; /* Fucsia ochentoso */
+}
+
+
+/* ***************************************************** */
+/* MEDIA QUERY Large / Desktop, Monitor & Modern Laptops */
+/* ***************************************************** */
+
+html {
+    scroll-behavior: smooth; /* Scroll suave para todo el sitio */
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: "Space Mono", monospace;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, .nav-menu a {
+    font-family: 'Orbitron', sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.home-tt {
+    text-align: center;
+    font-size: 3rem;   
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 50px;   
+}
+
+/* ===== NAV / MENÚ ===== */
+.nav-bar {
+    display: flex;
+    justify-content: space-between; /* Manda el logo a una punta y el menú a la otra */
+    align-items: center; /* Los centra verticalmente para que queden parejos */
+    padding: 20px;
+    gap: 20px;
+}
+
+.nav-logo img{
+    max-height: 60px;
+}
+
+.nav-menu {
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-menu a {    
+    text-decoration: none;
+    text-transform: uppercase;    
+    color: var(--color-primary);
+    position: relative; /* Clave para que la línea se ubique respecto al link */
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    width: 0; /* Empieza invisible */
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--color-primary-hover); /* Tu Cian Neón */
+    box-shadow: 0 0 10px #52E5FF; /* El brillo del neón */
+    transition: width 0.3s ease; /* La animación */
+}
+
+.nav-menu a:hover {
+    color: var(--color-primary-hover);
+}
+
+.nav-menu a:hover::after {
+    width: 100%; /* Se expande al hacer hover */
+}
+
+/* Menú hamburguesa sin JS, escondido*/
+#menu-check, .menu-hamburguesa {
+    display: none; /* Escondidos en PC */
+}
+
+/* ===== CAROUSEL (SLIDER) ===== */
+.carousel-item img {
+    height: 60vh;
+    object-fit: cover;
+    object-position: top;
+}
+
+.carousel-caption h3 {
+    font-size: 2rem;
+}
+
+.overlay-degradado {
+    position: absolute;
+    top: 60%;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, 
+        rgba(0, 0, 0, 1) 0%, 
+        rgba(0, 0, 0, 0.7) 40%, 
+        rgba(0, 0, 0, 0) 100%
+    );
+        z-index: 1;
+    pointer-events: none;
+}
+
+.carousel-caption {
+    z-index: 2;
+    bottom: 2rem;
+}
+
+/* ===== SECTION | CÓMO FUNCIONA ===== */
+.seccion-como-funciona {
+    padding: 80px 40px;
+    background-color: var(--bg-surface);
+}
+
+.seccion-como-funciona h1{
+    display: flex;
+    align-items: center; /* Centra verticalmente las líneas con el texto */
+    justify-content: center; /* Centra todo en el medio de la pantalla */
+    gap: 15px; /* Entre texto y rayitas */    
+    font-size: 1.2rem;
+    color: var(--text-secondary); /* O el color que prefieras */
+    text-transform: uppercase;
+    letter-spacing: 2px;      /* Un poco de espacio entre letras le da toque premium */
+    margin-bottom: 20px;
+}
+
+.seccion-como-funciona h1::before,
+.seccion-como-funciona h1::after {
+    content: "";
+    display: block;
+    width: 50px;              
+    height: 2px;              
+    background-color: var(--text-secondary); 
+    border-radius: 2px;       
+}
+
+.container-pasos {
+    display: flex;    
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.paso-card {    
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;              
+    max-width: 900px;
+    margin: 0 auto;    
+    text-align: left;
+    padding: 30px;
+    background-color: var(--bg-surface);
+    border: solid 4px var(--color-primary);
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+/* Contenedor del ícono*/
+.icono-paso {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    flex-shrink: 0; /* Evita que el ícono se achique si hay mucho texto */
+    margin-right: 30px;
+}
+
+.icono-paso i {
+    font-size: 80px;
+    color: var(--color-primary);
+    display: inline-block;
+}
+
+/* Contenedor de la información */
+.info-paso {
+    flex: 1; /* Ocupa el resto del espacio disponible */
+}
+
+.info-paso h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    margin-top: 0;
+}
+
+.info-paso p {
+    color: var()var(--text-secondary);
+    line-height: 1.6;
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* ===== SECTION | PLANES ===== */
+.seccion-planes {
+    min-height: 100vh;
+    padding: 40px;    
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    box-sizing: border-box;    
+}
+
+.planes-contenedor {
+    width: 100%;
+    max-width: 1200px; /* Evita que se estire demasiado en monitores gigantes */
+}
+
+/* Container Cards */
+.planes-cards-wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+}
+
+/* Card individual */
+.plan-card {
+    flex: 1;
+    max-width: 360px;
+    background-color: var(--bg-surface);    
+    border-radius: 12px;   
+    text-align: center;    
+    /* Esta magia flex interna hace que los botones queden alineados abajo de todo siempre */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+}
+
+/* Contenedor fijo de imágenes top */
+.plan-imagen-contenedor {
+    width: 100%;
+    height: 300px; /* Mantenemos tus pixeles de desktop */
+    margin-bottom: 20px;
+    border-radius: 8px;
+    overflow: hidden; /* Todo lo que se agrande acá adentro, se corta */    
+    box-sizing: border-box;
+}
+
+.plan-meme {
+   width: 100%;
+    height: 100%;
+    object-fit: cover; /* Centra y adapta */
+    transition: transform 0.5s ease; /* UN smooth al movimiento */
+}
+
+.plan-card:hover .plan-meme {
+    transform: scale(1.1); /* Agandamos la imagen un 10% (scale 1.1) */
+    filter: saturate(140%); /* FIltro para saturar un poco la imagen */
+}
+
+.plan-card h3 {
+    color: var(--text-primary);
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 900;
+    padding: 0 20px;    
+}
+
+.plan-card p {
+    color: #c5c6c7;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 10px 20px;    
+    flex-grow: 1; /* Empuja lo que esté abajo para rellenar el espacio vacío */
+}
+
+.plan-btn {
+    display: block;
+    width: 80%;
+    margin: 0 auto;
+    margin-bottom: 20px;
+    padding: 12px 0px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    background-color: var(--color-primary);
+    color: #0b0c10;    
+}
+
+.plan-btn:hover {
+    background-color: var(--color-primary-hover);
+}
+
+/* ===== SECTION | CTA ===== */
+.section-cta {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 60px 40px 60px; 
+    box-sizing: border-box;
+}
+
+.cta-box {
+    display: grid;
+    grid-template-columns: 140px 1fr; /* Columna fija para el GIF y el resto para el texto */
+    gap: 40px;
+    background-color: var(--color-primary);
+    padding: 20px 30px 0 30px;
+    border-radius: 12px;
+    max-width: 800px;
+    width: 100%;
+    align-items: center;
+}
+
+/* El truco de magia para que sobresalga */
+.travolta-gif {
+    /* Le clavamos un margen negativo hacia arriba para que "asome" de la caja */
+    margin-top: -80px;    
+    margin-bottom: 0; 
+}
+
+.travolta-gif img {
+    width: 130%;
+    height: 130%;
+    display: block;
+}
+
+.cta-contenido h3 {
+    font-size: 1.8rem;
+    color: var(--bg-main);
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.cta-contenido p {
+    color: var(--bg-surface);
+    margin-bottom: 20px;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.cta-contenido a {
+    color: var(--bg-surface);
+    text-decoration: none;
+    color: var(--text-primary);
+}
+/* ===== FOOTER ===== */
+footer {
+    background-color: var(--bg-surface);
+    padding: 20px 0;
+    text-align: center;    
+    border-top: 1px solid rgba(255, 255, 255, 0.05); 
+}
+
+.redes-sociales {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.footer-logo {
+    margin-bottom: 15px;   /* Separación perfecta en px con las redes */
+    text-align: center;    /* Asegura el centrado interno */
+}
+
+.footer-logo img {
+    max-width: 160px;      /* Un toque más chico que el del header para que sea sutil */
+    height: auto;          /* Mantiene la proporción original */
+    display: inline-block;
+}
+
+.redes-sociales a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 1.5rem; /* Tamaño de los íconos */
+    transition: color 0.3s ease, transform 0.3s ease; /* Transición suave para el color y el movimiento */
+}
+
+.redes-sociales a:hover {
+    color: var(--color-accent);
+    transform: translateY(-5px); /* Esto hace que el ícono pegue un saltito hacia arriba */
+}
+
+.copyright {
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    margin: 0;
+}
+
+
+/* ========================= */
+/* == PÁGINA ** CATÁLOGO === */
+/* ========================= */
+
+
+/* ===== SECTION | ESTRENO DESTACADO ===== */
+.catalogo-destacado {
+    width: 100%;
+    max-width: 1600px;
+    margin: 40px auto 50px;
+    padding: 60px;
+    background-color: var(--bg-surface);
+    border-radius: 12px;
+    box-sizing: border-box;
+    justify-self: center;
+    align-self: center;   
+}
+
+.catalogo-destacado h1 {
+    font-size: 1.2rem;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.destacado-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 2fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.destacado-poster img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.destacado-info h2 {
+    font-size: 2.5rem;
+    color: var(--text-primary);
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.sinopsis {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 25px;    
+    /* Configuración mágica para limitar a 3 líneas */
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Número de líneas máximas visibles */
+    -webkit-box-orient: vertical;  
+    overflow: hidden; /* Esconde lo que sobra */
+    text-overflow: ellipsis; /* Clava los "..." de forma automática */
+}
+
+.ficha-tecnica {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+.ficha-tecnica li {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.ficha-tecnica strong {
+    color: var(--text-primary);
+}
+
+.destacado-video {
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+.destacado-video iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Proporción de cine ideal */
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    display: block;
+}
+
+.destacado-acciones {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.btn-trailer {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: var(--color-accent);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-trailer:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px var(--color-accent);
+}
+
+/* ===== SECTION | CATEGORÍAS ===== */
+.categoria-bloque{
+    padding: 40px 80px;
+}
+
+.categoria-bloque > div {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.categoria-bloque > h2 {
+    font-size: 2.4rem;
+    margin-bottom: 40px;
+}
+
+.movie-poster img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.movie-poster img:hover {
+    transform: scale(1.05); 
+    outline: 4px solid #ffffff; 
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4); 
+}
+
+/* Ajuste fino a los títulos de las tarjetas dinámicas */
+.movie-card-dinamica .card-title {
+    font-size: 0.8rem;
+    margin-bottom: 0.95rem !important;
+    
+}
+
+
+/* ========================= */
+/* == PÁGINA ** CONTACTO === */
+/* ========================= */
+
+
+/* ===== SECTION | CONTACTO ===== */
+.seccion-contacto, .seccion-gracias {    
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.7)),
+        url('../images/bg-mark.webp');    
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;  
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;s
+    padding: 40px 20px;
+}
+
+/* FORMULARIO */
+.contenedor-formulario {
+    background-color: rgba(20, 20, 20, 0.6); /* Fondo oscuro transparente */
+    backdrop-filter: blur(10px); /* Efecto Glassmorphism */
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5);
+}
+
+.contenedor-formulario h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 2rem;
+    color: var(--color-accent);
+}
+
+.contenedor-formulario p {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+/* Inputs */
+.grupo-form {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.grupo-form label {
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    font-weight: bold;
+}
+
+/* Input, select y textarea (Mismos estilos) */
+.grupo-form input,
+.grupo-form select,
+.grupo-form textarea {
+    padding: 10px 15px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-family: inherit; /* Hereda la tipografía de la web */
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+/* Efecto Focus */
+.grupo-form input:focus,
+.grupo-form select:focus,
+.grupo-form textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 8px rgba(var(--color-accent-rgb), 0.5);
+}
+
+/* Botón ocupando todo el ancho */
+.btn-enviar {
+    width: 100%;
+    margin-top: 10px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border: none;
+    text-transform: uppercase;   
+}
+
+/* ========================= */
+/* == PÁGINA ** GRACIAS === */
+/* ========================= */
+
+
+/* ===== SECTION | GRACIAS ===== */
+.contenedor-gracias {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 60px; /* Aire para que respire el contenido nuevo */
+}
+
+.contenedor-gracias h1 {
+    font-size: 4rem;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.contenedor-gracias p {
+    color: var(--text-primary);
+    margin-bottom: 30px;
+    max-width: 500px;
+    font-size: 1.1rem;
+}
+
+.gif-gracias {
+    max-width: 300px;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); /* Una sombrilla sutil para darle relieve */
+}
+
+.btn-volver {
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+
+/* ========================= */
+/* == PÁGINA ** CARRITO === */
+/* ========================= */
+
+
+/* ===== SECTION | CARRITO ===== */
+.seccion-carrito {
+    width: 100%;
+    min-height: 100vh;    
+    display: flex;
+    justify-content: center;
+    align-items: center;    
+    padding: 20px;
+    text-align: center;
+}
+
+.seccion-carrito a{
+    text-decoration: none;
+    font-weight: 900;
+    color: var(--color-primary);
+}
+
+/* Forzamos el fucsia en el botón de eliminar del carrito */
+.btn-eliminar {
+    color: var(--color-accent) !important;    
+    background-color: transparent !important; /* Aseguramos que sea transparente */
+    transition: all 0.3s ease !important;
+}
+
+.btn-eliminar:hover {
+    background-color: var(--color-accent) !important;
+    color: #000 !important;
+}
+
+
+
+/* ******************************************** */
+/* MEDIA QUERY Medium / Tablets & Small Laptops */
+/* ******************************************** */
+
+@media only screen and (min-width: 735px) and (max-width: 1068px){
+
+    /* ===== SECTION | PLANES ===== */
+    .planes-cards-wrapper {
+        
+        flex-wrap: wrap;        
+        justify-content: center;        
+        padding: 0 40px;        
+        box-sizing: border-box;
+    }
+
+    .plan-card {
+        flex: 1 1 258px; /* Crecen y se achican (flex)*/
+        box-sizing: border-box;
+    }
+
+    .plan-imagen-contenedor {
+        height: 240px;
+        margin-bottom: 15px;
+    }
+
+    .plan-card h3 {
+        font-size: 1.6rem;
+        padding: 0 15px;
+    }
+
+    .plan-card p {
+        font-size: 0.95rem;
+        padding: 10px 15px;     /* Ajuste neón */
+    }
+
+    .plan-btn {
+        width: 90%;
+        padding: 10px 0;
+        margin-bottom: 15px;
+    }
+
+    /* ========================= */
+    /* == PÁGINA ** CATÁLOGO === */
+    /* ========================= */
+
+    /* ===== SECTION | ESTRENO DESTACADO ===== */
+    .catalogo-destacado {
+        padding: 30px;
+        margin: 30px auto 40px;
+    }
+
+    .destacado-grid {
+        grid-template-columns: 1.3fr 2fr; /* Cambiamos levemente la proporción de las columnas */
+        gap: 25px;                        /* Juntamos un toque el póster y la info */
+    }
+
+    .destacado-info h2 {
+        font-size: 2rem;
+    }
+
+    /* ===== SECTION | CATEGORÍAS ===== */
+    .categoria-bloque > div {
+        /* Se comportan igual que flex-wrap, cayendo solas pero perfectamente alineadas */
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }    
+
+}
+
+
+/* ******************************* */
+/* MEDIA QUERY SMALL / Smartphones */
+/* ******************************* */
+
+@media only screen and (max-width: 734px){
+
+    .home-tt {    
+    font-size: 2rem;   
+    margin-bottom: 30px;   
+    }
+
+    /* ===== NAV / MENÚ ===== */
+    .nav-logo img {
+        max-height: 40px; /* Podés jugar con este número: 45px, 50px, 60px */
+        width: auto;
+    }
+
+    /* Menú Hamburguesa en el Nav Bar */
+    /* 1. Armamos el botón de las rayitas */
+    .menu-hamburguesa {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+    }
+
+    .menu-hamburguesa span {
+        width: 30px;
+        height: 4px;
+        background-color: var(--color-primary);
+        border-radius: 2px;        
+    }
+
+    /* 2. Ocultamos el cuadradito feo del checkbox */
+    #menu-check {
+        display: none;
+    }
+
+    /* 3. El menú a pantalla completa (escondido a la izquierda) */
+    .nav-menu {
+        position: absolute;
+        top: 80px;
+        left: -100%; /* Afuera de la pantalla */
+        width: 100%;
+        height: calc(100vh - 80px); /* Alto total menos el header */
+        background-color: var(--bg-surface);
+        display: flex; 
+        flex-direction: column;
+        align-items: center;
+        padding-top: 2rem;
+        gap: 30px;
+        transition: all 0.5s ease;
+        z-index: 999; 
+    }
+
+    /* 4. Al tildar el check, el menú entra a la pantalla */
+    #menu-check:checked ~ .nav-menu {
+        left: 0;
+    }    
+
+    /* ===== SECTION | CÓMO FUNCIONA ===== */
+    .seccion-como-funciona h1{        
+        gap: 8px; /* Entre texto y rayitas */    
+        font-size: 0.9rem;        
+        margin-bottom: 10px;
+    }
+    
+    .paso-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .icono-paso {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+
+    .info-paso h3 {
+        font-size: 20px;
+    }
+
+    /* ===== SECTION | PLANES ===== */
+    .planes-cards-wrapper {
+        flex-direction: column; /* Pasa a formato vertical en tablets y celus */
+        align-items: center;
+        gap: 40px;
+    }
+
+    .plan-card {
+        width: 100%;
+        max-width: 400px;       /* En el celu permitimos que sean un toque más anchas */
+    }
+
+    /* ===== SECTION | CTA ===== */
+    .section-cta {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px 40px; 
+        box-sizing: border-box;
+    }
+
+    .cta-box {
+        display: grid;
+        grid-template-columns: 170px 1.3fr; /* Columna fija para el GIF y el resto para el texto */
+        gap: 10px;
+        background-color: var(--color-primary);
+        padding: 20px 10px 0 10px;
+        border-radius: 12px;
+        max-width: 800px;
+        width: 100%;
+        align-items: center;
+    }
+
+    .cta-contenido h3 {
+        font-size: 1.3rem;
+        color: var(--bg-main);
+        margin-top: 0;
+        margin-bottom: 10px;
+    }
+
+
+    
+
+    /* ========================= */
+    /* == PÁGINA ** CATÁLOGO === */
+    /* ========================= */
+
+    /* ===== SECTION | ESTRENO DESTACADO ===== */
+    .catalogo-destacado {
+        padding: 40px 20px;
+        margin: 20px auto 30px;
+        border-radius: 8px;     /* Esquinas un toque menos pronunciadas en mobile */
+    }
+
+    .destacado-grid {
+        grid-template-columns: 1fr; /* ¡Pum! Una sola columna para todo */
+        gap: 20px;
+    }
+
+    .catalogo-destacado h1 {
+        text-align: center;
+    }
+
+    .destacado-poster {
+        max-width: 300px; /* Evitamos que el póster se estire al ancho total del celu */
+        margin: 0 auto;   /* Centramos el póster en la pantalla */
+    }
+
+    .destacado-info h2 {
+        font-size: 1.7rem;   /* Título totalmente adaptado a mobile */
+        text-align: center;  /* Centramos el título del estreno */
+        margin-top: 10px;
+    }
+
+    .destacado-video {
+        margin-bottom: 25px; /* Achicamos la distancia entre el video y el botón */
+    }
+
+    .destacado-acciones {
+        justify-content: center; /* Centramos el botón de alquilar, queda mucho más pro en mobile */
+    }
+
+    /* ===== SECTION | CATEGORÍAS ===== */
+    .categoria-bloque{
+        padding: 20px;
+    }
+
+    .categoria-bloque > h2 {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+
+   .categoria-bloque > div {
+        grid-template-columns: repeat(2, 1fr); /* 2 por línea obligtorio */
+        gap: 15px;
+    }
+}

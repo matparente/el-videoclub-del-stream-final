@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Videoclub del Stream</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <header>
+        <nav class="nav-bar">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="images/logo-evds.png" alt="Logo - El Videoclub del Stream">
+                </a>
+            </div>
+            <!-- START: Menú Hamburguesa que se activa en Mobile. Sin Javascript!! -->
+            <input type="checkbox" id="menu-check">
+            <label for="menu-check" class="menu-hamburguesa">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <!-- END: Menú Hamburguesa que se activa en Mobile. Sin Javascript!! -->
+            <ul class="nav-menu">                
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="index.html#planes">Planes</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="carrito.html">Carrito</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="home-slider">
+
+            <!-- START: BOOTSTRAP Carousel -->
+            <div id="carruselVideoclub" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+    
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carruselVideoclub" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carruselVideoclub" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carruselVideoclub" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+
+                <div class="carousel-inner">
+                    
+                    <div class="carousel-item active">
+                        <img src="images/slide-home-01.webp" class="d-block w-100" alt="">
+                        <div class="overlay-degradado"></div>
+                        <div class="carousel-caption d-none d-md-block">
+                            <h3>La mejor opción para tu bolsillo</h5>
+                            <p>Suscripciones a la medida de todos!</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="images/slide-home-02.webp" class="d-block w-100" alt="">
+                        <div class="overlay-degradado"></div>
+                        <div class="carousel-caption d-none d-md-block">
+                            <h3>Todos los servicios en un solo lugar</h5>
+                            <p>HBO, APple TV, Netflix y mucho más!</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="images/slide-home-03.webp" class="d-block w-100" alt="">
+                        <div class="overlay-degradado"></div>
+                        <div class="carousel-caption d-none d-md-block">
+                            <h3>Mirá los estrenos antes que nadie</h5>
+                            <p>Del cine a tu living, sin escalas!</p>
+                        </div>
+                    </div>
+                    
+                </div>                
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#carruselVideoclub" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carruselVideoclub" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Siguiente</span>
+                </button>
+                
+            </div>
+            <!-- END: BOOTSTRAP Carousel -->
+
+        </section>
+        <section class="seccion-como-funciona">
+            <h1>El Videoclub del Stream</h1>
+            <h2 class="home-tt">Cómo funciona</h2>
+            <div class="container-pasos">
+
+                <div class="paso-card">
+                    <div class="icono-paso">
+                        <i class="ri-user-settings-line"></i>
+                    </div>
+                    <div class="info-paso">
+                        <h3>1. Creá tu cuenta</h3>
+                        <p>Elegí tu nombre de usuario, cargá tus datos personales y tu forma de pago.</p>
+                    </div>
+                </div>
+                
+                <div class="paso-card">
+                    <div class="icono-paso">
+                        <i class="ri-loop-left-line"></i>
+                    </div>
+                    <div class="info-paso">
+                        <h3>2. Elegí tu plan</h3>
+                        <p>Seleccioná la opción que mejor se adapte a tu bolsillo. Sin contratos raros ni letra chica.</p>
+                    </div>
+                </div> 
+
+                <div class="paso-card">
+                    <div class="icono-paso">
+                        <i class="ri-movie-line"></i>
+                    </div>
+                    <div class="info-paso">
+                        <h3>3. ¡Dale play!</h3>
+                        <p>Descargá nuestra App y disfrutá de todos los estrenos y joyas de culto desde un único catálogo.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <section id="planes" class="seccion-planes">
+            <div class="planes-contenedor">
+                
+                <h2 class="home-tt">Elegí tu Plan</h2>
+
+                <div class="planes-cards-wrapper">
+                    
+                    <div class="plan-card">
+                        <div class="plan-imagen-contenedor">
+                            <img src="images/plan-01.webp" alt="Imagen Plan Cinéfiloo" class="plan-meme">
+                        </div>
+                        <h3>Cinéfilo</h3>
+                        <p>Tarifa plana mensual con acceso a todos los contenidos y todas las plataformas.<br>¡Sin restricciones!</p>                        
+                        <a href="#" id="btn-cinefilo" class="plan-btn">Contratar</a>
+                    </div>
+
+                    <div class="plan-card">
+                        <div class="plan-imagen-contenedor">
+                            <img src="images/plan-02.webp" alt="Imagen Plan Maratonero" class="plan-meme">
+                        </div>
+                        <h3>Maratonero</h3>
+                        <p>Tarifa mensual fijada por la cantidad de horas de visionado disponibles del plan.<br>¡Muchas horas para ver contenido!</p>
+                        <a href="#" id="btn-maratonero" class="plan-btn">Contratar</a>
+                    </div>
+
+                    <div class="plan-card">
+                        <div class="plan-imagen-contenedor">
+                            <img src="images/plan-03.webp" alt="Imagen Plan Pochoclero" class="plan-meme">
+                        </div>
+                        <h3>Pochoclero</h3>
+                        <p>Sin ataduras, abonás por cada contenido que alquilás online. Tenés uan semana para verlo.<br>¡Pagás por lo que ves!</p>
+                        <a href="catalogo.html" class="plan-btn">Ver catálogo</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <section class="section-cta">
+            <div class="cta-box">
+        
+                <div class="travolta-gif">
+                    <img src="images/travolta-confused.gif" alt="John Travolta confundido">
+                </div>
+
+                <div class="cta-contenido">
+                    <h3>¿Perdid@? ¿Consultas?</h3>
+                    <p>Llená el <a href="contacto.html">formulario</a> y sacate las dudas.</p>
+                    
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+    <footer>
+        <div class="footer-logo">
+            <img src="images/logo-evds.png" alt="Logo - El Videoclub del Stream">
+        </div>
+        <div class="redes-sociales">
+            <a href="#" target="_blank"><i class="ri-youtube-fill"></i></a>
+            <a href="#" target="_blank"><i class="ri-instagram-fill"></i></a>
+            <a href="#" target="_blank"><i class="ri-facebook-circle-fill"></i></a>
+            <a href="#" target="_blank"><i class="ri-tiktok-fill"></i></a>
+        </div>        
+        <p class="copyright">&copy;2026 El Videoclub del Stream. Todos los derechos reservados.</p>
+    </footer>
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script> 
+</body>
+</html>
